@@ -2,7 +2,7 @@ import tkinter as tk
 import random
 import time
 
-# --- CONSTANTS ---
+# ____ CONSTANTS ____
 CANVAS_WIDTH = 400
 CANVAS_HEIGHT = 400
 MOLE_SIZE = 45
@@ -10,7 +10,7 @@ TARGET_SCORE = 3000
 TIME_LIMIT = 30
 DELAY = 0.05
 
-# --- GLOBAL VARIABLES ---
+# ____GLOBAL VARIABLES____
 score = 0
 mole_x = 0
 mole_y = 0
@@ -32,7 +32,7 @@ def handle_mouse_click(event):
     """Triggers whenever the user clicks their mouse on the canvas."""
     global score, mole_x, mole_y, last_mole_move_time
 
-    # event.x and event.y give us the exact pixel coordinates of your mouse click
+    # event.x and event.y give us the exact  coordinates of your mouse click so you can play!
     click_x = event.x
     click_y = event.y
 
@@ -43,7 +43,7 @@ def handle_mouse_click(event):
 
             # Whacked! Instantly jump the mole to a new random hole
             move_mole_to_random_hole()
-            last_mole_move_time = time.time()  # Reset the speed clock
+            last_mole_move_time = time.time()  # Reset the speed clock play again please!
 
 
 def move_mole_to_random_hole():
@@ -103,7 +103,7 @@ def main():
     game_over = False
     game_won = False
 
-    # --- MAIN GAME LOOP ---
+    # ____ MAIN GAME LOOP_____
     while not game_over and not game_won:
         # 1. Update the time remaining countdown
         elapsed_time = int(time.time() - start_time)
@@ -119,7 +119,7 @@ def main():
         draw_garden_scenery(canvas)
         draw_game_objects(canvas, time_remaining)
 
-        # 4. Evaluate termination metrics
+        # 4. Evaluate game endings
         if score >= TARGET_SCORE:
             game_won = True
         elif time_remaining <= 0:
@@ -128,7 +128,7 @@ def main():
         window.update()
         time.sleep(DELAY)
 
-    # --- END GAME OVERLAYS ---
+    # ____ END GAME OVERLAYS _____
     canvas.delete("all")
     if game_won:
         canvas.create_rectangle(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT, fill="#556B2F", outline="")
@@ -145,4 +145,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
+#HOPE YOU ENJOYED, I SPENT SOME TIME IN THIS AND BY LEARNING AND THEN EXECUTING!
